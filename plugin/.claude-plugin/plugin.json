@@ -1,0 +1,10 @@
+{
+  "name": "pm-os",
+  "version": "0.1.0",
+  "description": "Eight product-manager skills from PM-OS: PRD, user stories, OKRs, prioritization, funnel read, competitor profile, launch checklist and exec update. Every figure comes from your input or is labelled as an assumption.",
+  "author": { "name": "Avinash Gaurav", "url": "https://github.com/avinashgaurav" },
+  "homepage": "https://github.com/avinashgaurav/pm-os",
+  "repository": "https://github.com/avinashgaurav/pm-os",
+  "license": "MIT",
+  "keywords": ["product-management", "prd", "okrs", "user-stories", "prioritization", "pm"]
+}

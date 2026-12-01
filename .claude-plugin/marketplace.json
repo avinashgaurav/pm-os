@@ -1,0 +1,16 @@
+{
+  "name": "pm-os",
+  "description": "Product-manager skills for Claude Code from PM-OS.",
+  "owner": {
+    "name": "Avinash Gaurav",
+    "url": "https://github.com/avinashgaurav"
+  },
+  "plugins": [
+    {
+      "name": "pm-os",
+      "source": "./plugin",
+      "description": "Eight product-manager skills from PM-OS: PRD, user stories, OKRs, prioritization, funnel read, competitor profile, launch checklist and exec update. Every figure comes from your input or is labelled as an assumption.",
+      "category": "productivity"
+    }
+  ]
+}

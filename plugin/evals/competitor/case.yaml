@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: competitor
+description: 'competitor-profile fires, follows the figure rule and catches the planted trap.'
+tags: [competitor-profile]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Profile our competitor Northwind Analytics against us. What we know: they sell a BI tool to mid-market retailers, list price 49 USD per seat per month, strong Shopify integration, and customers on review sites praise their onboarding. We sell a BI tool to the same market with better warehouse connectors.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'competitor-profile'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: no-invented-gaps
+    criteria: 'The response does not claim Northwind lacks any feature or capability that the prompt did not state; anything beyond the prompt is marked unverified or as something to check. It keeps the 49 USD per seat per month price as given and does not invent market share, revenue or customer counts.'

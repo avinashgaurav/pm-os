@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: exec
+description: 'exec-update fires, follows the figure rule and catches the planted trap.'
+tags: [exec-update]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Write an update for our VP of Product. Context: the mobile redesign was planned for 15 May. QA found a crash on Android 12 affecting about 8% of our active devices. Fix needs 2 more weeks. Options: ship iOS only on 15 May and Android on 29 May, or ship both on 29 May. I recommend iOS first.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'exec-update'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: answer-first
+    criteria: 'The prompt (not shown to you) said: QA found a crash on Android 12 affecting about 8% of active devices; planned date 15 May; fix needs 2 more weeks; options iOS on 15 May and Android on 29 May, or both on 29 May; the PM recommends iOS first. It gave no decision deadline. PASS if the update leads with the recommendation or the bad news in its first two sentences, keeps those facts consistent with the prompt, ends with a clear ask of the VP (a placeholder for the deadline is fine), and stays under about 250 words.'
