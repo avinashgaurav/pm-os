@@ -49,6 +49,8 @@ A good bug report names:
 5. PRs are reviewed by an independent `code-reviewer` pass before merge.
    Expect Blocker / Major / Minor / Nit findings. Blocker + Major are gating.
 
+Releasing a new version of the Claude Code plugin in `plugin/`: see [docs/releasing-plugin.md](docs/releasing-plugin.md).
+
 ## Architectural ground rules
 
 - **Local-first.** All user data lives in IndexedDB via Dexie. Never persist

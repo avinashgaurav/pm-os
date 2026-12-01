@@ -51,10 +51,6 @@ Read these numbers with care:
 claude plugin eval plugin
 ```
 
-## Releasing
-
-The directory listings are pinned to a commit. See [RELEASING.md](RELEASING.md) for the steps when you ship a new version.
-
 ## Licence
 
 MIT
