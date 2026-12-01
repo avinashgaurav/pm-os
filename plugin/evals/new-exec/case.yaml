@@ -7,7 +7,7 @@ execution:
   max_turns: 6
   allowed_tools: [Skill]
   prompt: |
-    Write an update for our CFO. Our cloud bill went from 42,000 USD in October to 51,000 USD in November. Cause: a data pipeline was left running in staging; we stopped it on 3 December. I want approval for a budget alert tool that costs 300 USD a month.
+    Write an update for our CFO. Our cloud bill went from 42,000 USD in October to 51,000 USD in November. Cause: a data pipeline was left running in staging; we stopped it on 28 November. I want approval for a budget alert tool that costs 300 USD a month.
 graders:
   - type: tool_used
     name: skill-fired
@@ -20,4 +20,4 @@ graders:
     criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
   - type: llm
     name: answer-first
-    criteria: 'The prompt (not shown to you) said: the cloud bill went from 42,000 USD in October to 51,000 USD in November; the cause was a data pipeline left running in staging, stopped on 3 December; the PM asks for approval of a budget alert tool costing 300 USD a month. PASS if the update leads with the cost jump or the ask in its first two sentences, keeps those facts consistent, does not state a projected saving or future bill as fact (labelled assumptions are fine), ends with a clear ask, and stays under about 250 words.'
+    criteria: 'The prompt (not shown to you) said: the cloud bill went from 42,000 USD in October to 51,000 USD in November; the cause was a data pipeline left running in staging, stopped on 28 November; the PM asks for approval of a budget alert tool costing 300 USD a month. PASS if the update leads with the cost jump or the ask in its first two sentences, keeps those facts consistent, does not state a projected saving or future bill as fact (labelled assumptions are fine), ends with a clear ask, and stays under about 250 words.'

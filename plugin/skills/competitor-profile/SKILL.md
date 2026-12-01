@@ -17,7 +17,14 @@ Method: Gibson Biddle's DHM model (Delight, Hard to copy, Margin).
 6. **Where we win, where we lose:** honest on both.
 7. **Differentiation strategy:** 3 moves, each tied to a weakness above.
 
-Never state a competitor lacks a feature unless the input says so. Write "not confirmed" instead.
+## Rules for claims about the competitor
+
+- Every claim about the competitor comes from the input. Do not fill gaps from memory or general knowledge of the market, even when the competitor is well known.
+- Anything beyond the input is written as a question, marked "(unverified: check [where])". Put these in a final `## To verify` list.
+- Hearsay is not fact. If the input says a team or person claims something about the competitor (for example "sales says they lack X"), report it as that person's claim and add it to the To verify list.
+- Never state a competitor lacks a feature unless the input states it as fact. Write "not confirmed" instead.
+- Never give the competitor's funding amount, valuation, revenue, customer or user counts, market share or headcount unless the input gives them.
+- Before finishing, reread the draft and check every sentence about the competitor against the input. Rewrite or move to To verify any sentence the input does not support.
 
 ## Rules for every figure
 
