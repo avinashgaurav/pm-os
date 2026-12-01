@@ -12,7 +12,7 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Claude Code plugin with eight PM skills built from the module prompts, plus a
   `claude plugin eval` suite (`plugin/`).
 - Eight held-out plugin eval cases (`plugin/evals/new-*`), written before the
-  competitor-profile change and never used for tuning (#123).
+  competitor-profile change and never used to tune the skills (#123).
 - Full Dexie export + import with Zod validation across all 20 tables — corrupt
   rows are dropped with structured logging, unknown table keys reported (#12).
 - Centralized data-io module (`src/lib/data-io.ts`) with versioned envelope.
@@ -41,7 +41,6 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Plugin competitor-profile skill: claims about the rival come only from the
   input, hearsay is reported as hearsay, no funding or size figures unless given,
   and gaps go to a To verify list (#123).
-
 - Brand favicon — Next.js boilerplate `favicon.ico` replaced with the PM mark
   (PRs #69 and #71 — modern SVG + legacy `.ico` fallback for Safari / caches).
 - Per-module visual audit: status badges migrated to `<StatusPill>`,

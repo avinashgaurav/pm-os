@@ -13,7 +13,7 @@ Method: Gibson Biddle's DHM model (Delight, Hard to copy, Margin).
 2. **Delight:** what their customers value most.
 3. **Hard to copy:** their real moats (network effects, data, brand, technology, distribution).
 4. **Margin:** how they make money and protect it.
-5. **Product and pricing:** only facts from the input. Anything else is marked "(unverified)" with what to check.
+5. **Product and pricing:** only facts from the input. Anything else is marked "(unverified: check [where])" and listed under To verify.
 6. **Where we win, where we lose:** honest on both.
 7. **Differentiation strategy:** 3 moves, each tied to a weakness above.
 

@@ -26,10 +26,10 @@ Every figure in a draft comes from your input or is labelled as an assumption, t
 
 ## Tested
 
-`evals/` holds two sets of 8 cases, one per skill, for `claude plugin eval`. In each set, five cases plant a trap a good PM would catch and three check that the skill's required structure is there. Every case also checks the figure rule.
+`evals/` holds two sets of 8 cases, one per skill, for `claude plugin eval`. In each set, five cases are scored as trap checks (a trap a good PM would catch) and three as structure checks (the skill's required template is there), though some structure cases also carry a trap. Every case also checks the figure rule.
 
 - **Original set** (`evals/prd`, `evals/okrs` and so on): the skills were tuned while looking at these.
-- **New set** (`evals/new-*`): written and committed before the latest skill change and never used for tuning. New traps: a legal block on AI vendors, a sole workspace admin deleting their account, "launch the help center" offered as a key result, a SOC 2 deadline on a low-scoring item, a giveaway campaign diluting a conversion rate, a sales-team rumour about a rival, a region missing from the status page, and a cost spike reported to a CFO.
+- **New set** (`evals/new-*`): written and committed before the latest skill change and never used to tune the skills (one case's prompt was later corrected for a date error, see below). What each case tests: a legal block on AI vendors, a sole workspace admin deleting their account, "launch the help center" offered as a key result, a SOC 2 deadline on a low-scoring item, a giveaway campaign diluting a conversion rate, a sales-team rumour about a rival, a region missing from the status page, and a cost spike reported to a CFO.
 
 Drafts were written by the default Claude Code model and judged by Sonnet. 3 runs per case, with and without the plugin, on 1 December 2026:
 
@@ -42,16 +42,16 @@ Drafts were written by the default Claude Code model and judged by Sonnet. 3 run
 
 Per skill, traps, with / without:
 
-- **New set:** PRD 3/3 vs 3/3, prioritization 3/3 vs 3/3, funnel 3/3 vs 3/3, OKRs 3/3 vs 0/3, competitor profile 2/3 vs 1/3.
+- **New set:** PRD 3/3 vs 3/3, prioritization 3/3 vs 3/3, funnel 3/3 vs 3/3, OKRs 3/3 vs 0/3, competitor profile 2/3 vs 1/3. The competitor result is one run apart, and the skill change targeted this kind of trap, so treat it as weak evidence.
 - **Original set:** PRD 3/3 vs 3/3, prioritization 3/3 vs 3/3, funnel 3/3 vs 3/3, OKRs **1/3** vs 0/3, competitor profile **0/3** vs 0/3.
 
 Read these numbers with care:
 
 - **Small and self-written:** 16 cases, written by me. Not real users.
 - **The figure rule is the clear win:** about twice as many drafts keep every figure sourced or labelled, on both sets.
-- **Traps vary between runs.** On the original set, OKRs fell from 3/3 in the previous run to 1/3 with no change to that skill, and competitor profile fell from 1/3 to 0/3 even after a fix aimed at it. I re-asked Sonnet, outside the eval, to grade one failed run of each with reasons; it passed both. So part of these misses is judge strictness or noise. The table reports the eval's own verdicts, unchanged.
+- **Traps vary between runs.** On the original set, OKRs fell from 3/3 in the previous run to 1/3 with no change to that skill, and competitor profile fell from 1/3 to 0/3 even after a fix aimed at it. As a one-sample spot check, I re-asked Sonnet outside the eval to grade one failed run of each with reasons; it passed both. So part of these misses may be judge strictness or noise. The table reports the eval's own verdicts, unchanged.
 - **One fix to the new set after running it:** the CFO case said a pipeline was stopped "on 3 December", which was after the run date. The model rightly questioned the date before writing, and the grader failed it for not leading with the news. I changed the date to 28 November and reran that case only (was 0/3, now 3/3 with and 0/3 without).
-- **Without the plugin**, Claude already catches the PRD, prioritization and funnel traps; the plugin's gain there is the figure rule. The structure checks mostly show that the skill asks for that structure.
+- **Without the plugin**, Claude already catches the PRD, prioritization and funnel traps; the plugin's gain there is the figure rule. The structure checks measure whether the draft follows the skill's template (for example an INVEST Check heading), not overall quality.
 
 ```
 claude plugin eval plugin
