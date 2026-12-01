@@ -15,8 +15,6 @@ description: Analyze a conversion funnel and explain where and why users drop of
 
 ## Rules for every figure
 
-These come from the PM-OS evals, where they cut made-up figures in drafts from 28 to 2.
-
 - Use only figures (numbers, percentages, prices, dates, counts) that appear in the input or are computed directly from it. Any other figure must be labelled: "Assumption: ...", "Target: ..." or "TBD".
 - Never cite studies, surveys, analyst reports, market statistics or industry benchmarks unless the input provided them. If a number is needed and missing, state it as an assumption to validate.
 - When you repeat an assumed figure later (for example in a summary), say in that sentence that it is assumed.

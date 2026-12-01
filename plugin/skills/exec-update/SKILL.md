@@ -12,13 +12,11 @@ description: Write a short update for executives or leadership on a project, dec
 3. **Why:** up to 3 points, one line each, backed by data from the input.
 4. **The ask:** exactly what you need from the reader, and by when. If the input gives no deadline, use a placeholder such as [date].
 
-Method: Barbara Minto's Pyramid Principle (answer first, then SCQA). Keep it under 200 words unless the user asks for more. No jargon.
+Method: Barbara Minto's Pyramid Principle (answer first, then SCQA). Keep it under 200 words unless the user asks for more; this overrides the length rule below. Lead with prose, not bullets. No jargon.
 
-Do not add notes after the update (such as a word count or what you left as TBD); put any placeholder inside the update itself.
+Do not add notes after the update (such as a word count or what you left as TBD); put any placeholder inside the update itself. Any clarifying questions come before the update, never after it.
 
 ## Rules for every figure
-
-These come from the PM-OS evals, where they cut made-up figures in drafts from 28 to 2.
 
 - Use only figures (numbers, percentages, prices, dates, counts) that appear in the input or are computed directly from it. Any other figure must be labelled: "Assumption: ...", "Target: ..." or "TBD".
 - Never cite studies, surveys, analyst reports, market statistics or industry benchmarks unless the input provided them. If a number is needed and missing, state it as an assumption to validate.

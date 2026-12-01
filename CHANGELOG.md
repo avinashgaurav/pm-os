@@ -9,6 +9,8 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Added
 
+- Claude Code plugin with eight PM skills built from the module prompts, plus a
+  `claude plugin eval` suite (`plugin/`).
 - Full Dexie export + import with Zod validation across all 20 tables — corrupt
   rows are dropped with structured logging, unknown table keys reported (#12).
 - Centralized data-io module (`src/lib/data-io.ts`) with versioned envelope.
