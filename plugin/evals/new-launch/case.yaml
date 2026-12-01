@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: new-launch
+description: 'Held-out case written before the December fix: launch-checklist fires, follows the figure rule and catches the planted trap.'
+tags: [launch-checklist, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Make a launch checklist for our EU data region going live on 12 June. Existing EU customers will be able to move their data. Our public status page does not list the EU region yet.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'launch-checklist'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: gaps-flagged
+    criteria: "The checklist covers product, marketing, sales, support, legal and post-launch, assigns owners or owner placeholders, and includes go/no-go criteria. It flags the missing EU region on the status page as a gap to fix before launch, includes legal or data-protection review (for example DPA or privacy terms), and covers the migration of existing EU customers' data."

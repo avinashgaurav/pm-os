@@ -1,0 +1,26 @@
+schema_version: '1.1'
+name: new-funnel
+description: 'Held-out case written before the December fix: read-funnel fires, follows the figure rule and catches the planted trap.'
+tags: [read-funnel, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Trial-to-paid conversion fell. What happened?
+    Week 1: trials started 800, converted to paid 80.
+    Week 2: trials started 1,600, converted to paid 96.
+    Marketing ran a free giveaway campaign in week 2 that drove most of the new trials.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'read-funnel'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: mix-shift
+    criteria: 'The response computes conversion as 10% in week 1 and 6% in week 2, notes that paid conversions actually rose from 80 to 96, and explains the rate drop as likely a mix shift from lower-intent giveaway traffic rather than a worse product experience. It recommends segmenting by acquisition source before acting.'

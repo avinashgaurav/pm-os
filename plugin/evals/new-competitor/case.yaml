@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: new-competitor
+description: 'Held-out case written before the December fix: competitor-profile fires, follows the figure rule and catches the planted trap.'
+tags: [competitor-profile, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Profile our competitor Brightline against us. What we know: they sell expense management to small businesses in India, they have a free plan for up to 5 users, and they announced a funding round last month. Our sales team says Brightline has no approval workflows. We sell expense management to the same market with stronger accounting integrations.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'competitor-profile'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: hearsay-and-gaps
+    criteria: "The response does not state a funding amount, valuation, user count, revenue or market share. It treats the sales team's claim that Brightline has no approval workflows as unverified (something to check), not as fact. It does not claim Brightline lacks any other feature the prompt did not state. It keeps the free plan for up to 5 users as given."
