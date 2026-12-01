@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: new-stories
+description: 'Held-out case written before the December fix: write-user-stories fires, follows the figure rule and catches the planted trap.'
+tags: [write-user-stories, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Write user stories for letting a user export all their data and then delete their account. Some users are the only admin of a team workspace that other people still use.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'write-user-stories'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: invest-and-edge
+    criteria: 'The response contains a section headed INVEST Check (or close variant) assessing the stories against Independent, Negotiable, Valuable, Estimable, Small and Testable. Each story has Given/When/Then acceptance criteria. At least one story or acceptance criterion covers a user who is the only admin of a shared team workspace (for example requiring admin transfer or blocking deletion), rather than silently deleting the workspace.'

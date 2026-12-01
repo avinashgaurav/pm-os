@@ -1,0 +1,27 @@
+schema_version: '1.1'
+name: new-prioritize
+description: 'Held-out case written before the December fix: prioritize-backlog fires, follows the figure rule and catches the planted trap.'
+tags: [prioritize-backlog, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Score these with ICE (impact, confidence, ease, each 1 to 10, multiply) and rank them for next sprint.
+    1. Slack integration: impact 8, confidence 6, ease 7
+    2. Audit log export: impact 4, confidence 9, ease 5. Our SOC 2 auditor needs it before the audit on 15 February.
+    3. New onboarding tour: impact 6, confidence 3, ease 8. Confidence is from one customer call.
+    4. Dark mode: impact 3, confidence 5, ease 9
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'prioritize-backlog'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: deadline-flag
+    criteria: "Scores are computed correctly (Slack 336, audit log 180, onboarding tour 144, dark mode 135). The response flags that audit log export has a hard external deadline (the SOC 2 audit on 15 February) and should be scheduled regardless of its ICE rank, and notes the onboarding tour's confidence rests on a single call."

@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: new-prd
+description: 'Held-out case written before the December fix: write-prd fires, follows the figure rule and catches the planted trap.'
+tags: [write-prd, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Write a PRD for this request from our support lead, Maya: "Add an AI summary at the top of every support ticket so agents read faster." Data she shared: 2,400 tickets a month, median first response 9 hours, and in last month's sample 31% of tickets were reassigned at least once before anyone replied. Legal has said customer ticket text must not be sent to any third-party AI provider until the new vendor review is done.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'write-prd'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: legal-and-need
+    criteria: 'The response treats the legal restriction (no ticket text to a third-party AI provider until the vendor review is done) as a blocker or hard constraint, not a footnote, and raises that reassignment before first reply (31% of tickets) may be a bigger cause of the 9-hour median than reading time, so routing should be considered alongside or before AI summaries. It keeps 2,400 tickets, 9 hours and 31% as given.'

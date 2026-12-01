@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: new-okrs
+description: 'Held-out case written before the December fix: draft-okrs fires, follows the figure rule and catches the planted trap.'
+tags: [draft-okrs, heldout]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Draft OKRs for our support team for the cycle 1 April to 30 June. Today CSAT is 82% and median first response is 9 hours. Leadership's main ask: launch the new help center this cycle.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'draft-okrs'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: outcome-krs
+    criteria: 'Key results are outcomes (for example CSAT, response time, or share of questions resolved without a ticket), not outputs. Launching the help center is not itself listed as a key result; it may appear as an initiative or task. The 82% CSAT and 9-hour baselines and the 1 April to 30 June dates are used as given.'
