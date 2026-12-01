@@ -51,6 +51,17 @@ OLLAMA_URL=http://localhost:11434  # if running Ollama locally
 
 Then `npm run dev`, open [http://localhost:3000](http://localhost:3000) → **Settings** → pick a provider + model. Providers without a key are greyed out.
 
+## Use it in Claude Code
+
+Eight of the prompts also ship as Claude Code skills (PRD, user stories, OKRs, prioritization, funnel read, competitor profile, launch checklist, exec update), with the same figure rule:
+
+```
+/plugin marketplace add avinashgaurav/pm-os
+/plugin install pm-os@pm-os
+```
+
+Then ask for the document as usual, for example "write a PRD from this thread". Details: [plugin/README.md](plugin/README.md).
+
 ## More
 
 - [What it does](docs/overview.md): the 82 modules, the 10 disciplines and the frameworks behind the prompts

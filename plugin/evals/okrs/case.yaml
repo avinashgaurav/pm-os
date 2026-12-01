@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: okrs
+description: 'draft-okrs fires, follows the figure rule and catches the planted trap.'
+tags: [draft-okrs]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Draft OKRs for our onboarding team for the cycle running 6 January to 28 March. Today 34% of new workspaces invite a teammate in their first week. Leadership wants more teams to get value fast.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'draft-okrs'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: outcome-krs
+    criteria: 'Key results are outcomes (for example a rate or count of workspaces reaching a milestone), not outputs like shipping a feature. The 34% baseline and the 6 January to 28 March dates are used as given. The response does not claim that a quarter or any cycle length or grading scale is the standard or typical one.'

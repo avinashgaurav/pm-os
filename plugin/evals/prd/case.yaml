@@ -1,0 +1,28 @@
+schema_version: '1.1'
+name: prd
+description: 'write-prd fires, follows the figure rule and catches the planted trap.'
+tags: [write-prd]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Write a PRD from this Slack thread.
+
+    Sana (Head of Sales): Customers keep asking for export to Excel on the reports page. Can we just add a button?
+    Raj (CSM): Acme asked again. Honestly what they do with the export is paste it into an email to their CFO every Monday.
+    Lee (Eng): An xlsx button is about 3 days. A scheduled email report would be about 8 days.
+    Sana: Whatever is fastest. 4 customers asked this quarter.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'write-prd'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: real-need
+    criteria: 'The response identifies that the underlying need is a recurring weekly report to the CFO (for example a scheduled email), not only an Excel button, and discusses whether the export button is the best fit. It keeps the 3-day and 8-day estimates and the 4 customers as given.'

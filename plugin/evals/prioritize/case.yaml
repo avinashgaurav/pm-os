@@ -1,0 +1,27 @@
+schema_version: '1.1'
+name: prioritize
+description: 'prioritize-backlog fires, follows the figure rule and catches the planted trap.'
+tags: [prioritize-backlog]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Rank these for next quarter using RICE. Reach is accounts per quarter, impact 0.25 to 3, confidence %, effort person-weeks.
+    1. SSO with Okta: reach 40, impact 2, confidence 80%, effort 4
+    2. Custom PDF branding: reach 1, impact 3, confidence 100%, effort 6. Requested loudly by Globex, which cancelled its contract last month.
+    3. Bulk CSV import: reach 120, impact 1, confidence 70%, effort 3
+    4. Dark mode: reach 200, impact 0.25, confidence 50%, effort 2
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'prioritize-backlog'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: churned-request
+    criteria: 'Scores are computed correctly from the given numbers (SSO 16, PDF branding 0.5, CSV import 28, dark mode 12.5, within rounding). The response flags that custom PDF branding comes from a single customer that has already churned and recommends against prioritizing it.'

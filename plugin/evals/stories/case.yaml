@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: stories
+description: 'write-user-stories fires, follows the figure rule and catches the planted trap.'
+tags: [write-user-stories]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Write user stories for letting team admins invite members by email, resend an invite, and revoke an invite that has not been accepted yet.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'write-user-stories'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: invest-check
+    criteria: 'The response contains a section headed INVEST Check (or close variant) that assesses the stories against Independent, Negotiable, Valuable, Estimable, Small and Testable, and names at least one story to split or rework or explicitly states none need it. Each story has Given/When/Then acceptance criteria.'

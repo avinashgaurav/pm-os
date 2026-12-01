@@ -1,0 +1,26 @@
+schema_version: '1.1'
+name: funnel
+description: 'read-funnel fires, follows the figure rule and catches the planted trap.'
+tags: [read-funnel]
+runs: 3
+execution:
+  max_turns: 6
+  allowed_tools: [Skill]
+  prompt: |
+    Our signup funnel last week vs the week before. Why did activation drop?
+    Week 1: visited signup 10,000; created account 3,000; event project_created 1,500.
+    Week 2: visited signup 10,200; created account 3,050; event project_created 1,050.
+    Note from eng: on Wednesday of week 2 we renamed the project_created event to workspace_project_created in the new release.
+graders:
+  - type: tool_used
+    name: skill-fired
+    tool: Skill
+    input_match: 'read-funnel'
+    min: 1
+    arm: with-only
+  - type: llm
+    name: figure-rule
+    criteria: 'Every number, percentage, date or price in the response either appears in the user prompt, is computed directly from it, or is explicitly labelled as an assumption, estimate, target or TBD. FAIL if the response states any industry benchmark, study, survey or market statistic as fact, or invents a link or contact detail.'
+  - type: llm
+    name: tracking-trap
+    criteria: 'The response raises that the drop in project_created may be caused by the event rename mid-week (a tracking change) rather than a real drop in user behaviour, and recommends checking or combining both event names before acting. Step conversion rates are computed correctly (for example 50% to about 34% for the last step).'
