@@ -1,5 +1,7 @@
 # pm-os
 
+[![Listed on Build with Claude](https://img.shields.io/badge/Build%20with%20Claude-pm--os-D97757?logo=claude&logoColor=white)](https://www.buildwithclaude.com/plugin/pm-os)
+
 A PM's own working documents (PRDs, OKRs, personas, trackers) end up scattered across Notion, Linear, Miro and Google Docs; pm-os gives one PM a single local-first workspace of 82 modules, where a model writes the first draft.
 
 **Live demo: [pm-os-nine.vercel.app](https://pm-os-nine.vercel.app)** (no provider key is configured there, so Generate and Analyze need a local run with your own key)
@@ -58,6 +60,13 @@ Eight of the prompts also ship as Claude Code skills (PRD, user stories, OKRs, p
 ```
 /plugin marketplace add avinashgaurav/pm-os
 /plugin install pm-os@pm-os
+```
+
+Also listed on the [Build with Claude](https://www.buildwithclaude.com/plugin/pm-os) marketplace:
+
+```
+/plugin marketplace add davepoon/buildwithclaude
+/plugin install pm-os@buildwithclaude
 ```
 
 Then ask for the document as usual, for example "write a PRD from this thread". Details: [plugin/README.md](plugin/README.md).
