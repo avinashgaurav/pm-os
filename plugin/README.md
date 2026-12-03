@@ -1,5 +1,7 @@
 # PM-OS skills for Claude Code
 
+[![Listed on Build with Claude](https://img.shields.io/badge/Build%20with%20Claude-pm--os-D97757?logo=claude&logoColor=white)](https://www.buildwithclaude.com/plugin/pm-os)
+
 Eight product-manager skills taken from [PM-OS](https://github.com/avinashgaurav/pm-os). Claude picks the right one when you ask for the document; you don't call them by name.
 
 | Skill                | Ask for                                            |
@@ -18,6 +20,13 @@ Eight product-manager skills taken from [PM-OS](https://github.com/avinashgaurav
 ```
 /plugin marketplace add avinashgaurav/pm-os
 /plugin install pm-os@pm-os
+```
+
+Or install the same plugin from the [Build with Claude](https://www.buildwithclaude.com/plugin/pm-os) marketplace (a pinned release, so it can lag behind `main`). Use one route, not both:
+
+```
+/plugin marketplace add davepoon/buildwithclaude
+/plugin install pm-os@buildwithclaude
 ```
 
 ## The one rule
