@@ -62,7 +62,7 @@ Eight of the prompts also ship as Claude Code skills (PRD, user stories, OKRs, p
 /plugin install pm-os@pm-os
 ```
 
-Also listed on the [Build with Claude](https://www.buildwithclaude.com/plugin/pm-os) marketplace:
+Or install the same plugin from the [Build with Claude](https://www.buildwithclaude.com/plugin/pm-os) marketplace (a pinned release, so it can lag behind `main`). Use one route, not both:
 
 ```
 /plugin marketplace add davepoon/buildwithclaude
