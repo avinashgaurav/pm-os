@@ -1,6 +1,7 @@
 # pm-os
 
 [![Listed on Build with Claude](https://img.shields.io/badge/Build%20with%20Claude-pm--os-D97757?logo=claude&logoColor=white)](https://www.buildwithclaude.com/plugin/pm-os)
+[![Listed in awesome-claude-skills](https://img.shields.io/badge/awesome--claude--skills-listed-2A4494?logo=github&logoColor=white)](https://github.com/karanb192/awesome-claude-skills)
 
 A PM's own working documents (PRDs, OKRs, personas, trackers) end up scattered across Notion, Linear, Miro and Google Docs; pm-os gives one PM a single local-first workspace of 82 modules, where a model writes the first draft.
 
