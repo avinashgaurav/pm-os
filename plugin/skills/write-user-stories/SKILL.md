@@ -1,6 +1,6 @@
 ---
 name: write-user-stories
-description: Write user stories with Given/When/Then acceptance criteria and an INVEST check. Use when the user asks for user stories, a backlog of stories, acceptance criteria or epics for a feature.
+description: Write user stories with Given/When/Then acceptance criteria and an INVEST check. Use when the user asks for user stories, a backlog of stories, acceptance criteria or epics for a feature. Do not use when the user asks for a full PRD or spec; use write-prd for that (a PRD includes its own short user stories section).
 ---
 
 # Write user stories

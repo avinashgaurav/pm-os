@@ -1,6 +1,6 @@
 ---
 name: write-prd
-description: Write a product requirements document (PRD) from notes, a request, a Slack thread or a feature idea. Use when the user asks for a PRD, product spec, requirements doc or feature spec.
+description: Write a product requirements document (PRD) from notes, a request, a Slack thread or a feature idea. Use when the user asks for a PRD, product spec, requirements doc or feature spec. Do not use when the user only wants user stories or acceptance criteria; use write-user-stories for that.
 ---
 
 # Write a PRD

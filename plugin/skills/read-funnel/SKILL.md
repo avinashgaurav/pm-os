@@ -1,6 +1,6 @@
 ---
 name: read-funnel
-description: Analyze a conversion funnel and explain where and why users drop off. Use when the user shares funnel numbers, signup or checkout steps, conversion rates, or asks why conversion fell.
+description: Analyze a conversion funnel and explain where and why users drop off. Use when the user shares funnel numbers, signup or checkout steps, conversion rates, or asks why conversion fell. Do not use to rank or score a list of features or fixes; use prioritize-backlog for that.
 ---
 
 # Read a funnel
