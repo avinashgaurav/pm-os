@@ -38,6 +38,11 @@ the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Changed
 
+- Plugin competitor-profile: Delight, Hard to copy and Margin now write
+  "Unknown. Check: ..." for any point the input does not support, instead of
+  guessing. prioritize-backlog uses the shared "Assumption: ..." label, and
+  write-prd / write-user-stories and read-funnel / prioritize-backlog say when
+  not to use them. Offline test in `src/lib/plugin-skills.test.ts` (#123).
 - Plugin competitor-profile skill: claims about the rival come only from the
   input, hearsay is reported as hearsay, no funding or size figures unless given,
   and gaps go to a To verify list (#123).

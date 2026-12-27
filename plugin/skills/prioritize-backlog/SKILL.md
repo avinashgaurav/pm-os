@@ -1,6 +1,6 @@
 ---
 name: prioritize-backlog
-description: Prioritize a list of features, requests or backlog items using RICE or ICE scoring. Use when the user asks what to build next, to rank or score features, to prioritize a backlog or roadmap items.
+description: Prioritize a list of features, requests or backlog items using RICE or ICE scoring. Use when the user asks what to build next, to rank or score features, to prioritize a backlog or roadmap items. Do not use to diagnose a conversion drop or analyze funnel numbers; use read-funnel for that.
 ---
 
 # Prioritize a backlog
@@ -9,7 +9,7 @@ Method: RICE (Reach, Impact, Confidence, Effort), or ICE when reach is unknown.
 
 ## Steps
 
-1. Make a table: item, reach, impact, confidence, effort, score. Use the user's numbers. Where a value is missing, put your estimate and mark it "(assumed)".
+1. Make a table: item, reach, impact, confidence, effort, score. Use the user's numbers. Where a value is missing, put your estimate labelled "Assumption: [value]" (for example "Assumption: 2").
 2. Compute scores with the formula shown once: RICE = Reach x Impact x Confidence / Effort.
 3. Rank the items.
 4. **Sanity-check the ranking.** Flag where the score disagrees with strategy or common sense, and say why. Look for:
