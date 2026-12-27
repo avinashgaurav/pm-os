@@ -35,7 +35,7 @@ test('skills that could compete name each other in their descriptions (#123)', (
     ['read-funnel', 'prioritize-backlog'],
   ];
   for (const [a, b] of pairs) {
-    assert.match(description(a), new RegExp(`Do not use .*use ${b}`), a);
-    assert.match(description(b), new RegExp(`Do not use .*use ${a}`), b);
+    assert.match(description(a), new RegExp(`Do not use [^.]*use ${b} for that`), a);
+    assert.match(description(b), new RegExp(`Do not use [^.]*use ${a} for that`), b);
   }
 });
